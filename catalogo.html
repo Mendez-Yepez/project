@@ -196,9 +196,10 @@
             const contenedor = document.getElementById('contenedorCatalogo');
 
             try {
-                const { data, error } = await supabaseClient
+                         const { data, error } = await supabaseClient
                     .from('cursos')
                     .select('*')
+                    .eq('activo', true)                              
                     .order('nombre', { ascending: true });
 
                 if (error) throw error;

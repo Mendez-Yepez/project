@@ -227,8 +227,10 @@ document.getElementById('formCuentaBanco')?.addEventListener('submit', async (e)
 let cursosGlobal = [];
 let alumnosGlobal = [];
 
-const nombreCurso = id =>
-  (cursosGlobal.find(c => String(c.id) === String(id)) || {}).nombre || 'Sin curso';
+const nombreCurso = id => {
+  const c = cursosGlobal.find(x => String(x.id) === String(id));
+  return c ? `${c.nombre}${c.ciclo ? ' · ' + c.ciclo : ''}` : 'Sin curso';
+};
 
 async function inicializarPanel() {
   try {
@@ -257,7 +259,7 @@ async function inicializarPanel() {
       sel.innerHTML = '<option value="">— Selecciona un curso —</option>' +
         cursosGlobal.map(c => {
           const n = alumnosGlobal.filter(a => String(a.curso_id) === String(c.id)).length;
-          return `<option value="${esc(c.id)}">${esc(c.nombre)} (${n})</option>`;
+          return `<option value="${esc(c.id)}">${esc(c.nombre)} · ${esc(c.ciclo || '')} (${n})</option>`;
         }).join('');
       sel.value = previo;
     }

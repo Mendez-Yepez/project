@@ -6,7 +6,7 @@ const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
 // 1. Cargar los cursos al abrir la página  
 async function cargarCursos() {
-    const { data, error } = await supabaseClient.from('cursos').select('id, nombre');
+    const { data, error } = await supabaseClient.from('cursos').select('id, nombre, cupo_maximo').eq('activo', true);
     const select = document.getElementById('cursoSelect');
     
     if (error) {
@@ -181,7 +181,11 @@ document.getElementById('formInscripcion').addEventListener('submit', async (e) 
     try {
         const cursoId = document.getElementById('cursoSelect').value;
 
-        // Validar límite de 30 cupos en el curso seleccionado
+        // Validar el cupo real del curso seleccionado
+        const cupoMax = parseInt(
+            document.getElementById('cursoSelect').selectedOptions[0].dataset.cupo
+        ) || 30;
+
         const { count, error: countError } = await supabaseClient
             .from('inscripciones')
             .select('*', { count: 'exact', head: true })
@@ -189,8 +193,8 @@ document.getElementById('formInscripcion').addEventListener('submit', async (e) 
 
         if (countError) throw countError;
 
-        if (count >= 30) {
-            alert('Lo sentimos, este curso ya alcanzó el límite máximo de 30 personas.');
+        if (count >= cupoMax) {
+            alert(`Lo sentimos, este curso ya alcanzó el límite máximo de ${cupoMax} personas.`);
             btnEnviar.disabled = false;
             btnEnviar.textContent = 'Enviar Inscripción';
             return;
@@ -230,7 +234,13 @@ document.getElementById('formInscripcion').addEventListener('submit', async (e) 
             }
         ]);
 
-        if (insertError) throw insertError;
+        if (insertError) {
+            if (insertError.message.includes('CUPO_AGOTADO')) {
+                alert('Lo sentimos, el curso se llenó mientras enviabas tu inscripción.');
+                return;
+            }
+            throw insertError;
+        }
 
         alert('¡Inscripción realizada con éxito! Sus datos y documentos han sido guardados.');
         document.getElementById('formInscripcion').reset();
