@@ -1,4 +1,3 @@
-// Configuración de Supabase (Reemplaza con tus credenciales de tu proyecto)
 const SUPABASE_URL ='https://fzvjhdeodahtxoolxzkx.supabase.co'; 
 const SUPABASE_ANON_KEY ='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImZ6dmpoZGVvZGFodHhvb2x4emt4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODgxODc5NjYsImV4cCI6MjEwMzc2Mzk2Nn0.CdAgxnvtMwsv1ryyrqpEdmS8ShqQMLALz5_ZwHsjSHc';
 
@@ -101,9 +100,6 @@ document.getElementById('formInscripcion').addEventListener('submit', async (e) 
 
 
 
-    
-
-
     // ==========================================
     // VALIDACIONES DE CAMPOS
     // ==========================================
@@ -133,14 +129,14 @@ document.getElementById('formInscripcion').addEventListener('submit', async (e) 
         return;
     }
 
-    if (nacionalidad === 'Venezolana') {
+    if (nacionalidad === 'V') {
         // Cédula venezolana típica (ej. 6 a 8 dígitos)
         if (cedula.length < 6 || cedula.length > 8) {
             alert('Para nacionalidad Venezolana, la cédula debe tener entre 6 y 8 dígitos.');
             document.getElementById('identificacion').focus();
             return;
         } 
-    } else if (nacionalidad === 'Extranjero') {
+    } else if (nacionalidad === 'E') {
         // Cédula de extranjero / pasaporte (suele ser más grande, ej. mayor a 8 o hasta 12 dígitos)
         if (cedula.length < 7 || cedula.length > 15) {
             alert('Para extranjeros, la cédula o documento debe ser válido (entre 7 y 15 dígitos).');
