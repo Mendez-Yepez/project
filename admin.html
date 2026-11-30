@@ -128,27 +128,6 @@
   .stat .num{font-size:1.4rem; font-weight:700; font-family:Georgia,serif;}
   .stat .lbl{font-size:0.74rem; color:var(--text-faint); margin-top:0.1rem;}
 
-  /* ===== FILTRO POR CICLO ===== */
-  .filtros-ciclo {
-    background: var(--panel-bg);
-    padding: 14px 18px;
-    border-radius: 12px;
-    border: 1px solid var(--panel-border);
-    backdrop-filter: blur(14px);
-    margin-bottom: 1.2rem;
-    display: flex;
-    gap: 15px;
-    align-items: end;
-    flex-wrap: wrap;
-  }
-  .filtros-ciclo label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: 600;
-    font-size: 0.85rem;
-    color: var(--text-faint);
-  }
-
   .overlay{
     position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center;
     padding:1.5rem; z-index:50; overflow-y:auto;
@@ -286,10 +265,8 @@
   </aside>
 
   <main class="main">
-    <!-- ===== TODOS LOS INSCRITOS ===== -->
     <div id="seccionAlumnos" class="vista-panel">
       <div class="stats-row" id="statsRow"></div>
-      
       <div class="main-header">
         <div>
           <h1>Todos los Inscritos</h1>
@@ -299,41 +276,10 @@
           <input type="text" id="searchInput" placeholder="Buscar alumno...">
         </div>
       </div>
-
-      <!-- FILTRO POR CICLO -->
-      <div class="filtros-ciclo">
-        <div>
-          <label for="filtroCiclo">Ciclo</label>
-          <select id="filtroCiclo" class="search-box" style="color:var(--text-main); min-width:180px;">
-            <option value="">Todos los ciclos</option>
-          </select>
-        </div>
-
-        <div>
-          <label for="filtroCursoCiclo">Curso del ciclo</label>
-          <select id="filtroCursoCiclo" class="search-box" style="color:var(--text-main); min-width:240px;">
-            <option value="">Todos los cursos del ciclo</option>
-          </select>
-        </div>
-
-        <div>
-          <button id="btnAplicarFiltroCiclo" class="ficha-btn" style="padding: 0.55rem 1.1rem;">
-            Filtrar
-          </button>
-        </div>
-      </div>
-
       <div class="panel">
         <table>
           <thead>
-            <tr>
-              <th>Alumno</th>
-              <th>Curso</th>
-              <th>Cédula</th>
-              <th>Teléfono</th>
-              <th>Correo</th>
-              <th>Acciones</th>
-            </tr>
+            <tr><th>Alumno</th><th>Curso</th><th>Cédula</th><th>Teléfono</th><th>Correo</th><th>Acciones</th></tr>
           </thead>
           <tbody id="studentBody"></tbody>
         </table>
@@ -341,7 +287,6 @@
       </div>
     </div>
 
-    <!-- ===== ALUMNOS POR CURSO ===== -->
     <div id="seccionPorCurso" class="vista-panel" style="display:none;">
       <div class="main-header">
         <div>
@@ -364,7 +309,6 @@
       </div>
     </div>
 
-    <!-- ===== PAGOS ===== -->
     <div id="seccionPagos" class="vista-panel" style="display:none;">
       <div class="main-header">
         <div>
@@ -384,7 +328,6 @@
       <div id="listaPagos" class="pagos-grid"></div>
     </div>
 
-    <!-- ===== CURSOS ===== -->
     <div id="seccionCursos" class="vista-panel" style="display: none;">
       <div class="main-header">
         <div>
@@ -398,7 +341,6 @@
       </div>
     </div>
 
-    <!-- ===== HORARIOS ===== -->
     <div id="seccionHorarios" class="vista-panel" style="display: none;">
       <div class="main-header">
         <div>
@@ -426,7 +368,6 @@
       </div>
     </div>
 
-    <!-- ===== TUTORES ===== -->
     <div id="seccionTutores" class="vista-panel" style="display: none;">
       <div class="main-header">
         <div>
@@ -462,7 +403,6 @@
       </div>
     </div>
 
-    <!-- ===== FECHAS ===== -->
     <div id="seccionFechas" class="vista-panel" style="display: none;">
       <div class="main-header">
         <div>
@@ -486,7 +426,7 @@
       </div>
     </div>
 
-    <!-- ===== BANCO ===== -->
+    <!-- ===== CUENTA DE BANCO ===== -->
     <div id="seccionBanco" class="vista-panel" style="display: none;">
       <div class="main-header">
         <div>
@@ -522,7 +462,6 @@
       </div>
     </div>
 
-    <!-- ===== GALERÍA ===== -->
     <div id="seccionGaleria" class="vista-panel" style="display: none;">
       <div class="main-header">
         <div>
