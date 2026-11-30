@@ -445,7 +445,7 @@
             <input type="text" id="nombreTutorInput" class="search-box" style="width: 100%; border: 1px solid var(--panel-border); color: var(--text-main);" placeholder="Ej. Prof. Carlos Mendoza" required>
           </div>
           <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">Título / Especialidad ( legOptional)</label>
+            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">Título / Especialidad (Opcional)</label>
             <input type="text" id="tituloTutorInput" class="search-box" style="width: 100%; border: 1px solid var(--panel-border); color: var(--text-main);" placeholder="Ej. Especialista en Programación">
           </div>
           <div style="margin-bottom: 1rem;">
@@ -553,7 +553,7 @@
   </main>
 </div>
 
-<!-- MODALES (igual que tenías) -->
+<!-- MODALES -->
 <div class="overlay" id="fichaOverlay">
   <div class="ficha" id="fichaCard">
     <button class="ficha-close" id="fichaClose">✕</button>
@@ -576,15 +576,173 @@
 </div>
 
 <div class="overlay" id="modalEditarEstudianteOverlay">
-  <!-- ... (mantén el mismo contenido que tenías) ... -->
+  <div class="ficha" style="max-width: 600px; max-height: 90vh; overflow-y: auto;">
+    <button class="ficha-close" id="modalEditarEstudianteClose">✕</button>
+    <div class="ficha-head">
+      <div class="titles">
+        <div class="t1">Modificar Datos del Estudiante</div>
+        <div class="t2">CEIC · Panel Administrativo</div>
+      </div>
+    </div>
+    <form id="formEditarEstudiante" style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
+      <input type="hidden" id="editEstudianteId">
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Nombres *</label>
+          <input type="text" id="editNombre" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Apellidos *</label>
+          <input type="text" id="editApellido" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex: 0.7;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Nacionalidad</label>
+          <input type="text" id="editNacionalidad" placeholder="Ej. V" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex: 1.3;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Cédula / Identificación *</label>
+          <input type="text" id="editCedula" required style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Fecha de Nacimiento</label>
+          <input type="date" id="editFechaNacimiento" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Sexo</label>
+          <select id="editSexo" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+            <option value="Masculino">Masculino</option>
+            <option value="Femenino">Femenino</option>
+          </select>
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Teléfono</label>
+          <input type="text" id="editTelefono" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">WhatsApp</label>
+          <input type="text" id="editWhatsapp" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div>
+        <label style="font-size: 0.8rem; font-weight: 600;">Correo Electrónico</label>
+        <input type="email" id="editCorreo" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Estado</label>
+          <input type="text" id="editEstado" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Municipio / Ciudad</label>
+          <input type="text" id="editMunicipio" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div>
+        <label style="font-size: 0.8rem; font-weight: 600;">Dirección</label>
+        <input type="text" id="editDireccion" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Ocupación</label>
+          <input type="text" id="editOcupacion" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Nivel Educativo</label>
+          <input type="text" id="editNivelEducativo" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Institución / Empresa</label>
+          <input type="text" id="editInstitucion" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Curso Inscrito</label>
+          <select id="editCursoSelect" style="width: 100%; padding: 0.5rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;"></select>
+        </div>
+      </div>
+      <div class="ficha-actions" style="margin-top: 1rem;">
+        <button type="button" class="btn-cancel" id="modalEditarEstudianteCancel">Cancelar</button>
+        <button type="submit" class="btn-print">Guardar Cambios</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div class="overlay" id="modalCursoOverlay">
-  <!-- ... (mantén el mismo contenido que tenías) ... -->
+  <div class="ficha" style="max-width: 500px;">
+    <button class="ficha-close" id="modalCursoClose">✕</button>
+    <div class="ficha-head">
+      <div class="titles">
+        <div class="t1" id="modalCursoTitulo">Registrar Nuevo Curso</div>
+        <div class="t2">CEIC · Catálogo & Admin</div>
+      </div>
+    </div>
+    <form id="formCrearCurso" style="display: flex; flex-direction: column; gap: 0.8rem; margin-top: 1rem;">
+      <input type="hidden" id="cursoIdEdit">
+      <div>
+        <label style="font-size: 0.8rem; font-weight: 600;">Nombre del Curso *</label>
+        <input type="text" id="nuevoNombre" required style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+      </div>
+      <div>
+        <label style="font-size: 0.8rem; font-weight: 600;">Descripción</label>
+        <textarea id="nuevoDesc" rows="2" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;"></textarea>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Modalidad</label>
+          <input type="text" id="nuevoModalidad" placeholder="Ej. Presencial" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Costo ($)</label>
+          <input type="number" id="nuevoCosto" step="0.01" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div style="display: flex; gap: 0.5rem;">
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Cupo Máximo</label>
+          <input type="number" id="nuevoCupo" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+        <div style="flex:1;">
+          <label style="font-size: 0.8rem; font-weight: 600;">Culminación</label>
+          <input type="date" id="nuevoFecha" style="width: 100%; padding: 0.6rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+        </div>
+      </div>
+      <div>
+        <label style="font-size: 0.8rem; font-weight: 600;">Imagen del Curso (Opcional)</label>
+        <input type="file" id="nuevoImagen" accept="image/*" style="width: 100%; padding: 0.4rem; border-radius: 6px; border: 1px solid #ccc; background: #fff; color: #000;">
+      </div>
+      <div id="previewCursoAdmin" style="margin-top: 0.2rem;"></div>
+      <div class="ficha-actions" style="margin-top: 1rem;">
+        <button type="button" class="btn-cancel" id="modalCursoCancel">Cancelar</button>
+        <button type="submit" class="btn-print" id="btnGuardarCursoData">Guardar Curso</button>
+      </div>
+    </form>
+  </div>
 </div>
 
 <div class="overlay" id="motivoOverlay">
-  <!-- ... (mantén el mismo contenido que tenías) ... -->
+  <div class="ficha" style="max-width:440px;">
+    <button class="ficha-close" id="motivoClose">✕</button>
+    <div class="ficha-head">
+      <div class="titles">
+        <div class="t1">Archivar pago</div>
+        <div class="t2" id="motivoSub">Especifica el motivo</div>
+      </div>
+    </div>
+    <label style="font-size:0.8rem; font-weight:600;">Motivo del archivo *</label>
+    <textarea id="motivoTexto" rows="4" class="motivo-txt" placeholder="Ej. Comprobante ilegible..."></textarea>
+    <div class="ficha-actions">
+      <button class="btn-cancel" id="motivoCancel">Cancelar</button>
+      <button class="btn-print" id="motivoConfirm">Archivar</button>
+    </div>
+  </div>
 </div>
 
 <div class="overlay" id="visorOverlay">
