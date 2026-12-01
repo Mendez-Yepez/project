@@ -126,7 +126,6 @@
     }
     .bk-cta:hover { background: #3d6b9e; }
 
-    /* En pantallas anchas la tarjeta queda fija en la esquina superior izquierda */
     @media (min-width: 1480px) {
       .bank-card {
         position: fixed; top: 1.5rem; left: 1rem; width: 260px; max-width: 260px; margin: 0;
@@ -348,8 +347,6 @@
   </aside>
 
   <div class="form-container">
-    <!-- Aquí puedes colocar tu imagen, por ejemplo: <img src="logo.png" alt="CEIC"> -->
-
     <center>
       <header class="top-header py-3 border-bottom text-center">
         <div class="container d-flex flex-column align-items-center">
@@ -359,10 +356,9 @@
             </div>
         </div>
     </header>
-          </center>
+    </center>
 
-
-<center><h3 class="fw-bold fs-5 text-primary mb-2">⚠️ Antes de realizar su pago de inscripcion procure ver el apartado de los cursos para asegurarse de que queden cupos para ese curso ⚠️</h3></center>
+    <center><h3 class="fw-bold fs-5 text-primary mb-2">⚠️ Antes de realizar su pago de inscripción procure ver el apartado de los cursos para asegurarse de que queden cupos para ese curso ⚠️</h3></center>
     <h2 class="title">Formulario de Inscripción</h2>
 
     <form id="formInscripcion">
@@ -481,15 +477,12 @@
         <div class="form-group">
           <label class="form-label" for="municipio">Municipio / Ciudad:</label>
           <input type="text" id="municipio" class="input-field" pattern="[a-zA-ZáéíóúÁÉÍÓÚñÑ\s]+" title="Los datos no son válidos: En Municipio / Ciudad solo se permiten letras" required>
-
         </div>
       </div>
 
       <div class="form-group">
         <label class="form-label" for="direccion">Dirección Habitación (Habitación/Sector/Calle):</label>
         <input type="text" id="direccion" class="input-field" required>
-        
-       
       </div>
 
       <!-- SECCIÓN 4: INFORMACIÓN ACADÉMICA / LABORAL -->
@@ -542,6 +535,43 @@
         <div class="form-group file-card">
           <label class="form-label" for="comprobantePago">Comprobante de Pago:</label>
           <input type="file" id="comprobantePago" class="input-field-file" accept="image/*,.pdf" required>
+        </div>
+      </div>
+
+      <!-- ===== AUTORIZACIÓN DE REPRESENTANTES (solo menores de 18) ===== -->
+      <div id="seccionAutorizacionMenor" style="display: none; margin-top: 1.5rem;">
+        <div class="section-header" style="border-left-color: #800000; background: rgba(128,0,0,0.08);">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#800000" stroke-width="2">
+            <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+          </svg>
+          <span style="color: #800000;">Autorización de Representantes para Menores de Edad</span>
+        </div>
+
+        <div class="file-card">
+          <p style="font-size: 0.85rem; color: var(--text-muted); margin-bottom: 0.9rem; line-height: 1.45;">
+            El estudiante es menor de 18 años. Debe descargar, llenar y subir la 
+            <strong>Autorización de Representantes para Menores de Edad</strong>.
+          </p>
+
+          <div style="margin-bottom: 1rem;">
+            <a id="btnDescargarAutorizacion" 
+               href="#" 
+               target="_blank" 
+               rel="noopener"
+               style="display: inline-flex; align-items: center; gap: 0.4rem; background: var(--primary-blue); color: #fff; padding: 0.5rem 1rem; border-radius: 7px; font-size: 0.85rem; font-weight: 600; text-decoration: none;">
+              Descargar documento en blanco
+            </a>
+            <span id="avisoTemplate" style="display: none; margin-left: 0.6rem; font-size: 0.78rem; color: #b7791f;">
+              (Documento aún no cargado por el administrador)
+            </span>
+          </div>
+
+          <div class="form-group" style="margin-bottom: 0;">
+            <label class="form-label" for="autorizacionMenor">
+              Subir Autorización ya rellenada y firmada *
+            </label>
+            <input type="file" id="autorizacionMenor" class="input-field-file" accept="image/*,.pdf">
+          </div>
         </div>
       </div>
 
