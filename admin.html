@@ -25,20 +25,12 @@
   }
   *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif;}
   html,body{height:100%;}
-  body{
-    background:var(--bg-gradient); color:var(--text-main); min-height:100%;
-    padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);
-  }
+  body{background:var(--bg-gradient); color:var(--text-main); min-height:100%; padding-top:env(safe-area-inset-top,0px); padding-bottom:env(safe-area-inset-bottom,0px);}
   h1,h2,h3,.serif{font-family:Georgia,'Times New Roman',serif;}
   select option{background:#1e2b3a;color:#fff;}
   :root[data-theme="light"] select option{background:#fff;color:#0f172a;}
 
-  .topbar{
-    display:flex; align-items:center; justify-content:space-between; gap:1rem;
-    padding:0.9rem 1.4rem; padding-top:calc(0.9rem + env(safe-area-inset-top,0px));
-    background:var(--sidebar-bg); backdrop-filter:blur(14px); border-bottom:1px solid var(--panel-border);
-    position:sticky; top:0; z-index:20;
-  }
+  .topbar{display:flex; align-items:center; justify-content:space-between; gap:1rem; padding:0.9rem 1.4rem; padding-top:calc(0.9rem + env(safe-area-inset-top,0px)); background:var(--sidebar-bg); backdrop-filter:blur(14px); border-bottom:1px solid var(--panel-border); position:sticky; top:0; z-index:20;}
   .brand{display:flex; align-items:center; gap:0.7rem;}
   .brand .seal{width:38px; height:38px; border-radius:50%; background:#fff; display:flex; align-items:center; justify-content:center; overflow:hidden; flex-shrink:0;}
   .brand .seal svg{width:100%; height:100%;}
@@ -46,38 +38,16 @@
   .brand-text .name{font-size:1rem; font-weight:700;}
   .brand-text .role{font-size:0.75rem; color:var(--text-faint);}
   .top-actions{display:flex; align-items:center; gap:0.6rem;}
-  .icon-btn{
-    background:var(--input-bg); border:1px solid var(--panel-border); color:var(--text-main);
-    width:38px; height:38px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;
-  }
+  .icon-btn{background:var(--input-bg); border:1px solid var(--panel-border); color:var(--text-main); width:38px; height:38px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center;}
   .icon-btn:hover{transform:scale(1.05);}
-  
-  #logoutBtn:hover {
-    background: rgba(128, 0, 0, 0.15);
-    border-color: var(--accent-red);
-    color: var(--accent-red);
-  }
-
-  .admin-pill{
-    display:flex; align-items:center; gap:0.5rem; background:var(--chip-bg); border:1px solid var(--panel-border);
-    padding:0.35rem 0.8rem 0.35rem 0.4rem; border-radius:999px; font-size:0.82rem; color:var(--text-muted);
-  }
+  #logoutBtn:hover{background:rgba(128,0,0,0.15); border-color:var(--accent-red); color:var(--accent-red);}
+  .admin-pill{display:flex; align-items:center; gap:0.5rem; background:var(--chip-bg); border:1px solid var(--panel-border); padding:0.35rem 0.8rem 0.35rem 0.4rem; border-radius:999px; font-size:0.82rem; color:var(--text-muted);}
   .admin-pill .dot{width:8px; height:8px; border-radius:50%; background:#3fae5c;}
 
-  .layout{
-    display:flex; 
-    min-height:calc(100vh - 66px);
-  }
-
-  .sidebar{
-    width:260px; flex-shrink:0; background:var(--sidebar-bg); backdrop-filter:blur(14px);
-    border-right:1px solid var(--panel-border); padding:1.2rem 0.9rem;
-  }
+  .layout{display:flex; min-height:calc(100vh - 66px);}
+  .sidebar{width:260px; flex-shrink:0; background:var(--sidebar-bg); backdrop-filter:blur(14px); border-right:1px solid var(--panel-border); padding:1.2rem 0.9rem;}
   .sidebar h3{font-size:0.72rem; letter-spacing:0.04em; color:var(--text-faint); font-weight:600; margin:0.4rem 0.6rem 0.7rem;}
-  .course-item{
-    display:flex; flex-direction:column; gap:0.15rem; padding:0.65rem 0.75rem; border-radius:10px;
-    cursor:pointer; margin-bottom:0.3rem; border:1px solid transparent;
-  }
+  .course-item{display:flex; flex-direction:column; gap:0.15rem; padding:0.65rem 0.75rem; border-radius:10px; cursor:pointer; margin-bottom:0.3rem; border:1px solid transparent;}
   .course-item:hover{background:var(--row-hover);}
   .course-item.active{background:var(--chip-bg); border-color:var(--panel-border);}
   .course-item .cname{font-size:0.92rem; font-weight:600;}
@@ -86,80 +56,45 @@
   .main-header{display:flex; align-items:flex-end; justify-content:space-between; gap:1rem; margin-bottom:1.1rem; flex-wrap:wrap;}
   .main-header h1{font-size:1.5rem; font-weight:700;}
   .main-header p{color:var(--text-faint); font-size:0.85rem; margin-top:0.2rem;}
-  .search-box{
-    display:flex; align-items:center; gap:0.5rem; background:var(--input-bg); border:1px solid var(--panel-border);
-    border-radius:8px; padding:0.5rem 0.8rem; min-width:220px;
-  }
+  .search-box{display:flex; align-items:center; gap:0.5rem; background:var(--input-bg); border:1px solid var(--panel-border); border-radius:8px; padding:0.5rem 0.8rem; min-width:220px;}
   .search-box input{background:none; border:none; outline:none; color:var(--text-main); font-size:0.88rem; width:100%;}
   .search-box input::placeholder{color:var(--text-faint);}
   select.search-box{outline:none; font-size:0.88rem; cursor:pointer;}
 
-  .panel{
-    background:var(--panel-bg); backdrop-filter:blur(14px); border:1px solid var(--panel-border);
-    border-radius:14px; overflow-x:auto;
-  }
+  .panel{background:var(--panel-bg); backdrop-filter:blur(14px); border:1px solid var(--panel-border); border-radius:14px; overflow-x:auto;}
   table{width:100%; border-collapse:collapse; font-size:0.87rem;}
-  thead th{
-    text-align:left; font-weight:600; color:var(--text-faint); font-size:0.74rem; letter-spacing:0.03em;
-    padding:0.8rem 1rem; border-bottom:1px solid var(--divider);
-  }
+  thead th{text-align:left; font-weight:600; color:var(--text-faint); font-size:0.74rem; letter-spacing:0.03em; padding:0.8rem 1rem; border-bottom:1px solid var(--divider);}
   tbody td{padding:0.75rem 1rem; border-bottom:1px solid var(--divider); color:var(--text-main);}
   tbody tr:last-child td{border-bottom:none;}
   tbody tr:hover{background:var(--row-hover);}
   .stu-name{font-weight:600;}
   .stu-sub{font-size:0.76rem; color:var(--text-faint);}
-  .badge{
-    display:inline-block; padding:0.2rem 0.6rem; border-radius:999px; font-size:0.72rem; font-weight:600;
-    background:var(--chip-bg); color:var(--text-muted);
-  }
+  .badge{display:inline-block; padding:0.2rem 0.6rem; border-radius:999px; font-size:0.72rem; font-weight:600; background:var(--chip-bg); color:var(--text-muted);}
   .row-actions{display:flex; gap:0.4rem; justify-content:flex-end;}
-  .ficha-btn{
-    background:var(--primary-blue); color:#fff; border:none; border-radius:7px; padding:0.4rem 0.75rem;
-    font-size:0.78rem; font-weight:600; cursor:pointer; white-space:nowrap;
-  }
+  .ficha-btn{background:var(--primary-blue); color:#fff; border:none; border-radius:7px; padding:0.4rem 0.75rem; font-size:0.78rem; font-weight:600; cursor:pointer; white-space:nowrap;}
   .ficha-btn:hover{background:var(--primary-blue-light);}
   .ficha-btn:disabled{opacity:0.6; cursor:not-allowed;}
 
   .stats-row{display:flex; gap:0.8rem; margin-bottom:1.1rem; flex-wrap:wrap;}
-  .stat{
-    background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:12px; padding:0.8rem 1.1rem;
-    min-width:130px; backdrop-filter:blur(14px);
-  }
+  .stat{background:var(--panel-bg); border:1px solid var(--panel-border); border-radius:12px; padding:0.8rem 1.1rem; min-width:130px; backdrop-filter:blur(14px);}
   .stat .num{font-size:1.4rem; font-weight:700; font-family:Georgia,serif;}
   .stat .lbl{font-size:0.74rem; color:var(--text-faint); margin-top:0.1rem;}
 
-  .overlay{
-    position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center;
-    padding:1.5rem; z-index:50; overflow-y:auto;
-  }
+  .overlay{position:fixed; inset:0; background:rgba(0,0,0,0.55); display:none; align-items:center; justify-content:center; padding:1.5rem; z-index:50; overflow-y:auto;}
   .overlay.show{display:flex;}
-  .ficha{
-    background:var(--ficha-bg); color:var(--ficha-text); width:100%; max-width:520px; border-radius:12px;
-    padding:1.8rem; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.4); margin:auto;
-  }
-  .ficha-close{
-    position:absolute; top:0.8rem; right:0.8rem; background:rgba(0,0,0,0.06); border:none; width:30px; height:30px;
-    border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#1a1a1a;
-  }
+  .ficha{background:var(--ficha-bg); color:var(--ficha-text); width:100%; max-width:520px; border-radius:12px; padding:1.8rem; position:relative; box-shadow:0 20px 60px rgba(0,0,0,0.4); margin:auto;}
+  .ficha-close{position:absolute; top:0.8rem; right:0.8rem; background:rgba(0,0,0,0.06); border:none; width:30px; height:30px; border-radius:50%; cursor:pointer; display:flex; align-items:center; justify-content:center; color:#1a1a1a; font-size:1.2rem;}
 
-  .ficha-head {
-    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
-    border-bottom: 2px solid var(--primary-blue); padding-bottom: 0.9rem; margin-bottom: 1rem; padding-right: 1.8rem;
-  }
-  .ficha-head-left { display: flex; align-items: center; gap: 0.8rem; }
-  .ficha-head .seal { width:52px; height:52px; border-radius:50%; background:#fff; flex-shrink:0; overflow:hidden; }
-  .ficha-head .seal svg { width:100%; height:100%; }
-  .ficha-head .titles { line-height:1.2; }
-  .ficha-head .titles .t1 { font-family:Georgia,serif; font-weight:700; font-size:1.05rem; }
-  .ficha-head .titles .t2 { font-size:0.72rem; color:#555; letter-spacing:0.02em; }
-
-  .ficha-foto-slot {
-    width: 75px; height: 95px; border-radius: 6px; border: 2px solid var(--primary-blue);
-    background: #e2e8f0; overflow: hidden; display: flex; align-items: center; justify-content: center;
-    flex-shrink: 0; box-shadow: 0 2px 6px rgba(0,0,0,0.15);
-  }
-  .ficha-foto-slot img { width: 100%; height: 100%; object-fit: cover; }
-  .ficha-foto-slot .no-foto { font-size: 0.65rem; color: #64748b; text-align: center; padding: 0.2rem; font-weight: 600; }
+  .ficha-head{display:flex; align-items:center; justify-content:space-between; gap:1rem; border-bottom:2px solid var(--primary-blue); padding-bottom:0.9rem; margin-bottom:1rem; padding-right:1.8rem;}
+  .ficha-head-left{display:flex; align-items:center; gap:0.8rem;}
+  .ficha-head .seal{width:52px; height:52px; border-radius:50%; background:#fff; flex-shrink:0; overflow:hidden;}
+  .ficha-head .seal svg{width:100%; height:100%;}
+  .ficha-head .titles{line-height:1.2;}
+  .ficha-head .titles .t1{font-family:Georgia,serif; font-weight:700; font-size:1.05rem;}
+  .ficha-head .titles .t2{font-size:0.72rem; color:#555; letter-spacing:0.02em;}
+  .ficha-foto-slot{width:75px; height:95px; border-radius:6px; border:2px solid var(--primary-blue); background:#e2e8f0; overflow:hidden; display:flex; align-items:center; justify-content:center; flex-shrink:0; box-shadow:0 2px 6px rgba(0,0,0,0.15);}
+  .ficha-foto-slot img{width:100%; height:100%; object-fit:cover;}
+  .ficha-foto-slot .no-foto{font-size:0.65rem; color:#64748b; text-align:center; padding:0.2rem; font-weight:600;}
 
   .ficha-field{display:flex; justify-content:space-between; gap:1rem; padding:0.4rem 0; border-bottom:1px dashed rgba(0,0,0,0.12); font-size:0.87rem;}
   .ficha-field .k{color:#555;}
@@ -168,7 +103,6 @@
   .ficha-actions button{flex:1; padding:0.6rem; border-radius:8px; font-size:0.85rem; font-weight:600; cursor:pointer; border:none;}
   .btn-print{background:var(--primary-blue); color:#fff;}
   .btn-cancel{background:rgba(0,0,0,0.08); color:#1a1a1a;}
-
   .empty{padding:2.5rem 1rem; text-align:center; color:var(--text-faint); font-size:0.9rem;}
 
   .pagos-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(340px,1fr)); gap:1rem;}
@@ -203,11 +137,23 @@
   .banco-resumen .row span:first-child{color:var(--text-faint);}
   .banco-resumen .row span:last-child{font-weight:600; text-align:right; word-break:break-all;}
 
+  .field{width:100%; padding:0.55rem 0.7rem; border-radius:8px; border:1px solid var(--panel-border); background:var(--input-bg); color:var(--text-main); font-size:0.88rem; outline:none;}
+  textarea.field{resize:vertical; min-height:70px;}
+  .form-label{display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;}
+  .form-row{margin-bottom:1rem;}
+  .form-panel{padding:1.8rem; max-width:560px; margin-bottom:1.5rem;}
+  .grid-2{display:grid; grid-template-columns:1fr 1fr; gap:0.7rem; margin-bottom:0.7rem;}
+  .lista-admin{display:flex; flex-direction:column; gap:0.7rem;}
+  .galeria-grid{display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:0.9rem;}
+  .modal-title{font-family:Georgia,serif; font-size:1.15rem; margin-bottom:1rem; padding-right:2rem;}
+  .ficha .field{background:#fff; color:#111; border:1px solid #cbd5e1;}
+  .ficha .form-label{color:#333;}
+  @media (max-width:600px){ .grid-2{grid-template-columns:1fr;} }
+
   @media (max-width:800px){
     .layout{flex-direction:column;}
     .sidebar{width:100%; border-right:none; border-bottom:1px solid var(--panel-border);}
   }
-
   @media print{
     body *{visibility:hidden;}
     .ficha, .ficha *{visibility:visible;}
@@ -229,7 +175,6 @@
   </div>
   <div class="top-actions">
     <div class="admin-pill"><span class="dot"></span><span id="adminLabel">admin</span></div>
-    
     <button class="icon-btn" id="themeToggle" aria-label="Cambiar tema">
       <svg id="themeIcon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
         <circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line>
@@ -238,7 +183,6 @@
         <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
       </svg>
     </button>
-
     <button class="icon-btn" id="logoutBtn" aria-label="Cerrar sesión" title="Cerrar sesión">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
         <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"></path>
@@ -264,59 +208,281 @@
   </aside>
 
   <main class="main">
-    <!-- Aquí van todas las secciones originales... (las dejo resumidas para no hacer el mensaje infinito) -->
-    
-    <!-- ===== SECCIÓN FECHAS (con la autorización integrada) ===== -->
-    <div id="seccionFechas" class="vista-panel" style="display: none;">
-      <div class="main-header">
-        <div>
-          <h1>Fechas de Inscripción</h1>
-          <p>Configura el período en el que la plataforma aceptará postulaciones</p>
-        </div>
-      </div>
-      <div class="panel" style="padding: 1.8rem; max-width: 500px;">
-        <form id="formFechasInscripcion">
-          <div style="margin-bottom: 1rem;">
-            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">Fecha y Hora de Apertura</label>
-            <input type="datetime-local" id="fechaInicioInscripcion" class="search-box" style="width: 100%; border: 1px solid var(--panel-border); color: var(--text-main);" required>
-          </div>
-          <div style="margin-bottom: 1.5rem;">
-            <label style="display: block; font-size: 0.85rem; font-weight: 600; margin-bottom: 0.4rem;">Fecha y Hora Límite de Cierre</label>
-            <input type="datetime-local" id="fechaLimiteInscripcion" class="search-box" style="width: 100%; border: 1px solid var(--panel-border); color: var(--text-main);" required>
-          </div>
-          <button type="submit" class="ficha-btn" style="width: 100%; padding: 0.7rem;">Guardar Fechas</button>
-        </form>
-        <div id="mensajeFechas" style="margin-top: 1rem; font-size: 0.85rem; display: none;"></div>
-      </div>
 
-      <!-- ===== Documento de Autorización de Menores ===== -->
-      <div class="panel" style="padding: 1.8rem; max-width: 560px; margin-top: 1.5rem;">
-        <h3 class="serif" style="font-size:1rem; margin-bottom:0.9rem;">Autorización de Representantes (Menores de Edad)</h3>
-        
-        <form id="formTemplateAutorizacion">
-          <div style="margin-bottom: 1rem;">
-            <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;">
-              Subir documento en blanco (PDF o imagen)
-            </label>
-            <input type="file" id="archivoTemplateAutorizacion" accept=".pdf,image/*" style="width:100%; color:var(--text-main);">
-          </div>
-          <div id="previewTemplateAutorizacion" style="margin-bottom:1rem;"></div>
-          <button type="submit" class="ficha-btn" id="btnGuardarTemplate" style="width:100%; padding:0.7rem;">
-            Guardar Documento
-          </button>
-        </form>
-        <div id="mensajeTemplate" style="margin-top:1rem; font-size:0.85rem; display:none;"></div>
-
-        <div id="resumenTemplateAutorizacion" style="margin-top:1.2rem;"></div>
+<!-- ===== FECHAS DE INSCRIPCIÓN + AUTORIZACIÓN DE MENORES ===== -->
+<div id="seccionFechas" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Fechas de Inscripción</h1><p>Configura el período en el que la plataforma aceptará postulaciones</p></div>
+  </div>
+  <div class="panel" style="padding:1.8rem; max-width:500px;">
+    <form id="formFechasInscripcion">
+      <div style="margin-bottom:1rem;">
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;">Fecha y Hora de Apertura</label>
+        <input type="datetime-local" id="fechaInicioInscripcion" class="search-box" style="width:100%; border:1px solid var(--panel-border); color:var(--text-main);" required>
       </div>
-    </div>
+      <div style="margin-bottom:1.5rem;">
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;">Fecha y Hora Límite de Cierre</label>
+        <input type="datetime-local" id="fechaLimiteInscripcion" class="search-box" style="width:100%; border:1px solid var(--panel-border); color:var(--text-main);" required>
+      </div>
+      <button type="submit" class="ficha-btn" style="width:100%; padding:0.7rem;">Guardar Fechas</button>
+    </form>
+    <div id="mensajeFechas" style="margin-top:1rem; font-size:0.85rem; display:none;"></div>
+  </div>
 
-    <!-- El resto de secciones (Alumnos, Pagos, Cursos, etc.) se mantienen exactamente iguales a como las tienes -->
-  </main>
+  <div class="panel" style="padding:1.8rem; max-width:560px; margin-top:1.5rem;">
+    <h3 class="serif" style="font-size:1rem; margin-bottom:0.9rem;">Autorización de Representantes (Menores de Edad)</h3>
+    <form id="formTemplateAutorizacion">
+      <div style="margin-bottom:1rem;">
+        <label style="display:block; font-size:0.85rem; font-weight:600; margin-bottom:0.4rem;">Subir documento en blanco (PDF o imagen)</label>
+        <input type="file" id="archivoTemplateAutorizacion" accept=".pdf,image/*" style="width:100%; color:var(--text-main);">
+      </div>
+      <div id="previewTemplateAutorizacion" style="margin-bottom:1rem;"></div>
+      <button type="submit" class="ficha-btn" id="btnGuardarTemplate" style="width:100%; padding:0.7rem;">Guardar Documento</button>
+    </form>
+    <div id="mensajeTemplate" style="margin-top:1rem; font-size:0.85rem; display:none;"></div>
+    <div id="resumenTemplateAutorizacion" style="margin-top:1.2rem;"></div>
+  </div>
 </div>
 
-<!-- MODALES (mantén todos los que ya tienes) -->
-<!-- ... tus modales originales ... -->
+<!-- ===== TODOS LOS INSCRITOS ===== -->
+<div id="seccionAlumnos" class="vista-panel" style="display:block;">
+  <div class="main-header">
+    <div><h1>Todos los Inscritos</h1><p>Listado general de estudiantes registrados</p></div>
+    <div class="search-box"><input type="text" id="searchInput" placeholder="Buscar por nombre o cédula..."></div>
+  </div>
+  <div class="stats-row" id="statsRow"></div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>ESTUDIANTE</th><th>CURSO</th><th>CÉDULA</th><th>TELÉFONO</th><th>CORREO</th><th></th></tr></thead>
+      <tbody id="studentBody"></tbody>
+    </table>
+    <div class="empty" id="emptyState" style="display:none;">No se encontraron estudiantes.</div>
+  </div>
+</div>
+
+<!-- ===== ALUMNOS POR CURSO ===== -->
+<div id="seccionPorCurso" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Alumnos por Curso</h1><p>Selecciona un curso para ver sus estudiantes</p></div>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <select class="search-box" id="selectCurso"></select>
+      <div class="search-box"><input type="text" id="searchCurso" placeholder="Buscar en este curso..."></div>
+    </div>
+  </div>
+  <div class="panel">
+    <table>
+      <thead><tr><th>ESTUDIANTE</th><th>CÉDULA</th><th>TELÉFONO</th><th>CORREO</th><th>OCUPACIÓN</th><th></th></tr></thead>
+      <tbody id="studentBodyCurso"></tbody>
+    </table>
+    <div class="empty" id="emptyStateCurso" style="display:none;">Selecciona un curso o no hay estudiantes inscritos.</div>
+  </div>
+</div>
+
+<!-- ===== PAGOS DE INSCRIPCIÓN ===== -->
+<div id="seccionPagos" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Pagos de Inscripción</h1><p>Revisa los comprobantes y valida cada pago</p></div>
+    <div style="display:flex; gap:0.6rem; flex-wrap:wrap;">
+      <select class="search-box" id="filtroEstadoPago">
+        <option value="todos">Todos</option>
+        <option value="pendiente">Pendientes</option>
+        <option value="aceptado">Aceptados</option>
+        <option value="archivado">Archivados</option>
+      </select>
+      <div class="search-box"><input type="text" id="searchPagos" placeholder="Buscar por nombre o cédula..."></div>
+    </div>
+  </div>
+  <div class="pagos-grid" id="listaPagos"></div>
+</div>
+
+<!-- ===== GESTIONAR CURSOS ===== -->
+<div id="seccionCursos" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Gestionar Cursos</h1><p>Crea, modifica o elimina los cursos del catálogo</p></div>
+    <button type="button" class="ficha-btn" style="padding:0.6rem 1rem;" onclick="abrirModalCurso()">+ Nuevo Curso</button>
+  </div>
+  <div class="lista-admin" id="listaCursosAdmin"></div>
+</div>
+
+<!-- ===== SUBIR HORARIOS ===== -->
+<div id="seccionHorarios" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Subir Horarios</h1><p>Carga el horario (imagen o PDF) de cada curso</p></div>
+  </div>
+  <div class="panel form-panel">
+    <form id="formHorario">
+      <div class="form-row"><label class="form-label">Curso</label><select id="cursoHorario" class="field" required></select></div>
+      <div class="form-row"><label class="form-label">Archivo del horario (imagen o PDF)</label><input type="file" id="archivoHorario" accept=".pdf,image/*" style="width:100%; color:var(--text-main);"></div>
+      <div id="previewHorario" style="margin-bottom:1rem;"></div>
+      <button type="submit" class="ficha-btn" id="btnSubirHorario" style="width:100%; padding:0.7rem;">Subir Horario</button>
+    </form>
+  </div>
+  <div class="lista-admin" id="listaHorariosAdmin"></div>
+</div>
+
+<!-- ===== TUTORES / INSTRUCTORES ===== -->
+<div id="seccionTutores" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Tutores / Instructores</h1><p>Asigna el instructor de cada curso</p></div>
+  </div>
+  <div class="panel form-panel">
+    <form id="formTutor">
+      <div class="form-row"><label class="form-label">Curso</label><select id="cursoTutor" class="field" required></select></div>
+      <div class="form-row"><label class="form-label">Nombre del tutor</label><input type="text" id="nombreTutorInput" class="field" required></div>
+      <div class="form-row"><label class="form-label">Título / Profesión</label><input type="text" id="tituloTutorInput" class="field" placeholder="Ej: Lic. en Educación"></div>
+      <div class="form-row"><label class="form-label">Foto del tutor</label><input type="file" id="fotoTutorInput" accept="image/*" style="width:100%; color:var(--text-main);"></div>
+      <div id="previewTutor" style="margin-bottom:1rem;"></div>
+      <button type="submit" class="ficha-btn" id="btnGuardarTutor" style="width:100%; padding:0.7rem;">Guardar Tutor</button>
+    </form>
+  </div>
+  <div class="lista-admin" id="listaTutoresAdmin"></div>
+</div>
+
+<!-- ===== CUENTA DE BANCO ===== -->
+<div id="seccionBanco" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Cuenta de Banco</h1><p>Datos de pago que verán los estudiantes al inscribirse</p></div>
+  </div>
+  <div class="panel form-panel">
+    <form id="formCuentaBanco">
+      <div class="form-row"><label class="form-label">Banco</label><input type="text" id="bancoNombre" class="field" required></div>
+      <div class="form-row"><label class="form-label">Número de cuenta</label><input type="text" id="bancoNumero" class="field" required></div>
+      <div class="form-row"><label class="form-label">RIF</label><input type="text" id="bancoRif" class="field" required></div>
+      <div class="form-row"><label class="form-label">A nombre de (A.C.)</label><input type="text" id="bancoAc" class="field" required></div>
+      <button type="submit" class="ficha-btn" id="btnGuardarBanco" style="width:100%; padding:0.7rem;">Guardar Cuenta</button>
+    </form>
+    <div id="mensajeBanco" style="margin-top:1rem; font-size:0.85rem; display:none;"></div>
+  </div>
+  <div class="panel form-panel">
+    <h3 class="serif" style="font-size:1rem; margin-bottom:0.9rem;">Cuenta registrada</h3>
+    <div class="banco-resumen" id="resumenBanco"></div>
+  </div>
+</div>
+
+<!-- ===== GALERÍA ===== -->
+<div id="seccionGaleria" class="vista-panel" style="display:none;">
+  <div class="main-header">
+    <div><h1>Galería</h1><p>Administra las fotos que se muestran en la web</p></div>
+  </div>
+  <div class="panel form-panel">
+    <form id="formGaleriaAdmin">
+      <div class="form-row"><label class="form-label">Título (opcional)</label><input type="text" id="galeriaTituloInput" class="field" placeholder="Actividad CEIC"></div>
+      <div class="form-row"><label class="form-label">Imagen</label><input type="file" id="galeriaArchivoInput" accept="image/*" style="width:100%; color:var(--text-main);"></div>
+      <div id="previewGaleriaAdmin" style="margin-bottom:1rem;"></div>
+      <button type="submit" class="ficha-btn" id="btnSubirGaleriaAdmin" style="width:100%; padding:0.7rem;">Subir a la Galería</button>
+    </form>
+  </div>
+  <div class="galeria-grid" id="listaGaleriaAdmin"></div>
+</div>
+
+<!-- =====================  MODALES  ===================== -->
+
+<!-- Ficha del estudiante -->
+<div class="overlay" id="fichaOverlay">
+  <div class="ficha">
+    <button type="button" class="ficha-close" id="fichaClose" aria-label="Cerrar">×</button>
+    <div class="ficha-head">
+      <div class="ficha-head-left">
+        <div class="seal" id="sealSlot2"></div>
+        <div class="titles">
+          <div class="t1">CEIC</div>
+          <div class="t2">Centro Educativo Integral Comunitario · Ficha de Inscripción</div>
+        </div>
+      </div>
+      <div class="ficha-foto-slot" id="fichaFotoSlot"></div>
+    </div>
+    <div id="fichaFields"></div>
+    <div class="ficha-actions">
+      <button type="button" class="btn-print" id="fichaPrintBtn">Imprimir</button>
+      <button type="button" class="btn-cancel" id="fichaCancelBtn">Cerrar</button>
+    </div>
+  </div>
+</div>
+
+<!-- Editar estudiante -->
+<div class="overlay" id="modalEditarEstudianteOverlay">
+  <div class="ficha" style="max-width:640px;">
+    <button type="button" class="ficha-close" id="modalEditarEstudianteClose" aria-label="Cerrar">×</button>
+    <h3 class="modal-title">Editar Estudiante</h3>
+    <form id="formEditarEstudiante">
+      <input type="hidden" id="editEstudianteId">
+      <div class="form-row"><label class="form-label">Curso</label><select id="editCursoSelect" class="field"></select></div>
+      <div class="grid-2">
+        <div><label class="form-label">Nombres</label><input type="text" id="editNombre" class="field" required></div>
+        <div><label class="form-label">Apellidos</label><input type="text" id="editApellido" class="field" required></div>
+        <div><label class="form-label">Nacionalidad</label><input type="text" id="editNacionalidad" class="field"></div>
+        <div><label class="form-label">Cédula / Identificación</label><input type="text" id="editCedula" class="field" required></div>
+        <div><label class="form-label">Fecha de nacimiento</label><input type="date" id="editFechaNacimiento" class="field"></div>
+        <div><label class="form-label">Sexo</label>
+          <select id="editSexo" class="field"><option value="Masculino">Masculino</option><option value="Femenino">Femenino</option></select>
+        </div>
+        <div><label class="form-label">Teléfono</label><input type="text" id="editTelefono" class="field"></div>
+        <div><label class="form-label">WhatsApp</label><input type="text" id="editWhatsapp" class="field"></div>
+        <div><label class="form-label">Correo electrónico</label><input type="email" id="editCorreo" class="field"></div>
+        <div><label class="form-label">Estado</label><input type="text" id="editEstado" class="field"></div>
+        <div><label class="form-label">Municipio / Ciudad</label><input type="text" id="editMunicipio" class="field"></div>
+        <div><label class="form-label">Ocupación</label><input type="text" id="editOcupacion" class="field"></div>
+        <div><label class="form-label">Nivel educativo</label><input type="text" id="editNivelEducativo" class="field"></div>
+        <div><label class="form-label">Institución / Empresa</label><input type="text" id="editInstitucion" class="field"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Dirección</label><input type="text" id="editDireccion" class="field"></div>
+      <div class="ficha-actions">
+        <button type="submit" class="btn-print">Guardar Cambios</button>
+        <button type="button" class="btn-cancel" id="modalEditarEstudianteCancel">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Crear / modificar curso -->
+<div class="overlay" id="modalCursoOverlay">
+  <div class="ficha" style="max-width:560px;">
+    <button type="button" class="ficha-close" id="modalCursoClose" aria-label="Cerrar">×</button>
+    <h3 class="modal-title" id="modalCursoTitulo">Registrar Nuevo Curso</h3>
+    <form id="formCrearCurso">
+      <input type="hidden" id="cursoIdEdit">
+      <div class="form-row"><label class="form-label">Nombre del curso</label><input type="text" id="nuevoNombre" class="field" required></div>
+      <div class="form-row"><label class="form-label">Descripción</label><textarea id="nuevoDesc" class="field"></textarea></div>
+      <div class="grid-2">
+        <div><label class="form-label">Modalidad</label><input type="text" id="nuevoModalidad" class="field" placeholder="Presencial / Virtual"></div>
+        <div><label class="form-label">Costo ($)</label><input type="number" step="0.01" min="0" id="nuevoCosto" class="field"></div>
+        <div><label class="form-label">Cupo máximo</label><input type="number" min="1" id="nuevoCupo" class="field" placeholder="30"></div>
+        <div><label class="form-label">Fecha de culminación</label><input type="date" id="nuevoFecha" class="field"></div>
+      </div>
+      <div class="form-row"><label class="form-label">Imagen del curso</label><input type="file" id="nuevoImagen" accept="image/*" style="width:100%;"></div>
+      <div id="previewCursoAdmin" style="margin-bottom:1rem;"></div>
+      <div class="ficha-actions">
+        <button type="submit" class="btn-print" id="btnGuardarCursoData">Guardar Curso</button>
+        <button type="button" class="btn-cancel" id="modalCursoCancel">Cancelar</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- Visor de comprobantes / horarios -->
+<div class="overlay" id="visorOverlay">
+  <div class="ficha visor">
+    <button type="button" class="ficha-close" id="visorClose" aria-label="Cerrar" style="background:#fff;">×</button>
+    <div id="visorContenido"></div>
+  </div>
+</div>
+
+<!-- Motivo de archivado -->
+<div class="overlay" id="motivoOverlay">
+  <div class="ficha" style="max-width:420px;">
+    <button type="button" class="ficha-close" id="motivoClose" aria-label="Cerrar">×</button>
+    <h3 class="modal-title">Archivar pago</h3>
+    <p style="font-size:0.88rem; color:#444;">Indica el motivo por el cual se archiva este pago.</p>
+    <textarea id="motivoTexto" class="motivo-txt" rows="4" placeholder="Ej: comprobante ilegible, monto incorrecto..."></textarea>
+    <div class="ficha-actions">
+      <button type="button" class="btn-print" id="motivoConfirm">Archivar</button>
+      <button type="button" class="btn-cancel" id="motivoCancel">Cancelar</button>
+    </div>
+  </div>
+</div>
+
+  </main>
+</div>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="admin.js"></script>

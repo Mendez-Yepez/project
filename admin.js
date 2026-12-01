@@ -86,7 +86,10 @@ function cambiarVista(vista) {
   if (vista === 'pagos') cargarPagos();
   if (vista === 'horarios') cargarHorariosAdmin();
   if (vista === 'tutores') cargarTutoresAdmin();
-  if (vista === 'fechas') cargarFechasInscripcion();
+  if (vista === 'fechas') {
+    cargarFechasInscripcion();
+    cargarTemplateAutorizacionAdmin();
+  }
   if (vista === 'banco') cargarCuentaBanco();
   if (vista === 'galeria') cargarGaleriaAdmin();
 }
@@ -296,7 +299,7 @@ function renderizarAlumnos(lista, tbodyId, emptyId, mostrarCurso) {
           <button class="ficha-btn" onclick="verFichaPorId('${esc(a.id)}')">Ver Ficha</button>
           ${!mostrarCurso ? `
             <button class="ficha-btn" style="background:var(--primary-blue);" onclick="abrirEditarEstudiante('${esc(a.id)}')">Editar</button>
-            <button class="ficha-btn btn-bad" onclick="eliminarEstudiante('${esc(a.id)}', '${esc(a.nombres)}${esc(a.apellidos)}')">Eliminar</button>
+            <button class="ficha-btn btn-bad" onclick="eliminarEstudiante('${esc(a.id)}')">Eliminar</button>
           ` : ''}
         </div>
       </td>`;
@@ -408,7 +411,7 @@ function abrirEditarEstudiante(id) {
 
   const selectEditCurso = document.getElementById('editCursoSelect');
   if (selectEditCurso) {
-    selectEditCurso.innerHTML = cursosGlobal.map(c => 
+    selectEditCurso.innerHTML = cursosGlobal.map(c =>
       `<option value="${esc(c.id)}" ${String(c.id) === String(alumno.curso_id) ? 'selected' : ''}>${esc(c.nombre)}</option>`
     ).join('');
   }
@@ -461,7 +464,9 @@ document.getElementById('formEditarEstudiante')?.addEventListener('submit', asyn
   await inicializarPanel();
 });
 
-async function eliminarEstudiante(id, nombreCompleto) {
+async function eliminarEstudiante(id) {
+  const alumno = alumnosGlobal.find(a => String(a.id) === String(id));
+  const nombreCompleto = alumno ? `${alumno.nombres} ${alumno.apellidos}` : 'este estudiante';
   if (!confirm(`¿Estás seguro de eliminar permanentemente a "${nombreCompleto}" del registro de inscritos?`)) return;
 
   const { error } = await supabaseClient
@@ -497,7 +502,7 @@ function abrirModalCurso(curso = null) {
     document.getElementById('nuevoCosto').value = curso.costo || '';
     document.getElementById('nuevoCupo').value = curso.cupo_maximo || curso.cupo || '';
     document.getElementById('nuevoFecha').value = curso.fecha_culminacion || curso.fecha || '';
-    
+
     if (curso.imagen_url && preview) {
       preview.innerHTML = `<img src="${esc(curso.imagen_url)}" alt="Imagen actual" style="width: 80px; height: 60px; object-fit: cover; border-radius: 6px; border: 1px solid var(--panel-border);">`;
     }
@@ -1340,12 +1345,6 @@ async function rechazarPago(id) {
 }
 
 /* =========================================================
-   INICIALIZACIÓN AL CARGAR LA PÁGINA
-   ========================================================= */
-document.addEventListener('DOMContentLoaded', () => {
-  inicializarPanel();
-});
-/* =========================================================
    DOCUMENTO DE AUTORIZACIÓN DE MENORES
    ========================================================= */
 async function cargarTemplateAutorizacionAdmin() {
@@ -1365,14 +1364,13 @@ async function cargarTemplateAutorizacionAdmin() {
     }
 
     const url = data.valor;
-    const esPdf = /\.pdf(\?|$)/i.test(url);
 
     cont.innerHTML = `
       <div style="font-size:0.9rem;">
         <div style="margin-bottom:0.5rem; color:#5fd07f; font-weight:600;">Documento cargado correctamente</div>
-        ${esPdf 
-          ? `<a href="${esc(url)}" target="_blank" class="ficha-btn" style="display:inline-block;">Ver / Descargar PDF</a>`
-          : `<img src="${esc(url)}" style="max-width:100%; max-height:180px; border-radius:8px; border:1px solid var(--panel-border);">`
+        ${esPdf(url)
+          ? `<a href="${esc(url)}" target="_blank" rel="noopener" class="ficha-btn" style="display:inline-block; text-decoration:none;">Ver / Descargar PDF</a>`
+          : `<img src="${esc(url)}" alt="Autorización" style="max-width:100%; max-height:180px; border-radius:8px; border:1px solid var(--panel-border);">`
         }
       </div>
     `;
@@ -1387,7 +1385,7 @@ document.getElementById('archivoTemplateAutorizacion')?.addEventListener('change
   if (!f || !prev) return;
 
   if (f.type.startsWith('image/')) {
-    prev.innerHTML = `<img src="${URL.createObjectURL(f)}" style="max-width:100%; max-height:140px; border-radius:6px;">`;
+    prev.innerHTML = `<img src="${URL.createObjectURL(f)}" alt="Vista previa" style="max-width:100%; max-height:140px; border-radius:6px;">`;
   } else {
     prev.innerHTML = `<div class="stu-sub">${esc(f.name)}</div>`;
   }
@@ -1425,7 +1423,10 @@ document.getElementById('formTemplateAutorizacion')?.addEventListener('submit', 
 
     const { error: dbErr } = await supabaseClient
       .from('configuracion')
-      .upsert({ clave: 'autorizacion_menor_template_url', valor: pub.publicUrl });
+      .upsert(
+        { clave: 'autorizacion_menor_template_url', valor: pub.publicUrl },
+        { onConflict: 'clave' }
+      );
 
     if (dbErr) throw dbErr;
 
@@ -1453,4 +1454,11 @@ document.getElementById('formTemplateAutorizacion')?.addEventListener('submit', 
       btn.textContent = 'Guardar Documento';
     }
   }
+});
+
+/* =========================================================
+   INICIALIZACIÓN AL CARGAR LA PÁGINA
+   ========================================================= */
+document.addEventListener('DOMContentLoaded', () => {
+  inicializarPanel();
 });
