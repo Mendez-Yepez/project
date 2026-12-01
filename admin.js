@@ -89,10 +89,6 @@ function cambiarVista(vista) {
   if (vista === 'fechas') cargarFechasInscripcion();
   if (vista === 'banco') cargarCuentaBanco();
   if (vista === 'galeria') cargarGaleriaAdmin();
-  if (vista === 'fechas') {
-  cargarFechasInscripcion();
-  cargarTemplateAutorizacionAdmin();
-}
 }
 
 /* =========================================================
@@ -1349,7 +1345,6 @@ async function rechazarPago(id) {
 document.addEventListener('DOMContentLoaded', () => {
   inicializarPanel();
 });
-
 /* =========================================================
    DOCUMENTO DE AUTORIZACIÓN DE MENORES
    ========================================================= */
