@@ -89,6 +89,10 @@ function cambiarVista(vista) {
   if (vista === 'fechas') cargarFechasInscripcion();
   if (vista === 'banco') cargarCuentaBanco();
   if (vista === 'galeria') cargarGaleriaAdmin();
+  if (vista === 'fechas') {
+  cargarFechasInscripcion();
+  cargarTemplateAutorizacionAdmin();
+}
 }
 
 /* =========================================================
@@ -1344,4 +1348,114 @@ async function rechazarPago(id) {
    ========================================================= */
 document.addEventListener('DOMContentLoaded', () => {
   inicializarPanel();
+});
+
+/* =========================================================
+   DOCUMENTO DE AUTORIZACIÓN DE MENORES
+   ========================================================= */
+async function cargarTemplateAutorizacionAdmin() {
+  const cont = document.getElementById('resumenTemplateAutorizacion');
+  if (!cont) return;
+
+  try {
+    const { data } = await supabaseClient
+      .from('configuracion')
+      .select('valor')
+      .eq('clave', 'autorizacion_menor_template_url')
+      .maybeSingle();
+
+    if (!data?.valor) {
+      cont.innerHTML = '<div class="empty" style="padding:0.8rem;">Aún no se ha cargado el documento.</div>';
+      return;
+    }
+
+    const url = data.valor;
+    const esPdf = /\.pdf(\?|$)/i.test(url);
+
+    cont.innerHTML = `
+      <div style="font-size:0.9rem;">
+        <div style="margin-bottom:0.5rem; color:#5fd07f; font-weight:600;">Documento cargado correctamente</div>
+        ${esPdf 
+          ? `<a href="${esc(url)}" target="_blank" class="ficha-btn" style="display:inline-block;">Ver / Descargar PDF</a>`
+          : `<img src="${esc(url)}" style="max-width:100%; max-height:180px; border-radius:8px; border:1px solid var(--panel-border);">`
+        }
+      </div>
+    `;
+  } catch (err) {
+    cont.innerHTML = '<div class="empty" style="color:red;">Error al cargar.</div>';
+  }
+}
+
+document.getElementById('archivoTemplateAutorizacion')?.addEventListener('change', (e) => {
+  const prev = document.getElementById('previewTemplateAutorizacion');
+  const f = e.target.files[0];
+  if (!f || !prev) return;
+
+  if (f.type.startsWith('image/')) {
+    prev.innerHTML = `<img src="${URL.createObjectURL(f)}" style="max-width:100%; max-height:140px; border-radius:6px;">`;
+  } else {
+    prev.innerHTML = `<div class="stu-sub">${esc(f.name)}</div>`;
+  }
+});
+
+document.getElementById('formTemplateAutorizacion')?.addEventListener('submit', async (e) => {
+  e.preventDefault();
+  const btn = document.getElementById('btnGuardarTemplate');
+  const msg = document.getElementById('mensajeTemplate');
+  const archivo = document.getElementById('archivoTemplateAutorizacion').files[0];
+
+  if (!archivo) {
+    alert('Selecciona un archivo.');
+    return;
+  }
+
+  if (btn) {
+    btn.disabled = true;
+    btn.textContent = 'Subiendo...';
+  }
+
+  try {
+    const ext = (archivo.name.split('.').pop() || 'pdf').toLowerCase();
+    const path = `plantillas/autorizacion_menores_${Date.now()}.${ext}`;
+
+    const { error: upErr } = await supabaseClient.storage
+      .from('documentos-inscripcion')
+      .upload(path, archivo, { contentType: archivo.type, upsert: true });
+
+    if (upErr) throw upErr;
+
+    const { data: pub } = supabaseClient.storage
+      .from('documentos-inscripcion')
+      .getPublicUrl(path);
+
+    const { error: dbErr } = await supabaseClient
+      .from('configuracion')
+      .upsert({ clave: 'autorizacion_menor_template_url', valor: pub.publicUrl });
+
+    if (dbErr) throw dbErr;
+
+    if (msg) {
+      msg.style.display = 'block';
+      msg.style.color = '#5fd07f';
+      msg.textContent = 'Documento guardado correctamente.';
+      setTimeout(() => { msg.style.display = 'none'; }, 3000);
+    }
+
+    document.getElementById('formTemplateAutorizacion').reset();
+    document.getElementById('previewTemplateAutorizacion').innerHTML = '';
+    cargarTemplateAutorizacionAdmin();
+
+  } catch (err) {
+    console.error(err);
+    if (msg) {
+      msg.style.display = 'block';
+      msg.style.color = '#e05d5d';
+      msg.textContent = 'Error: ' + err.message;
+    }
+  } finally {
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = 'Guardar Documento';
+    }
+  }
 });
