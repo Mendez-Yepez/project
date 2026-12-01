@@ -1097,6 +1097,7 @@ const PAGOS_CFG = {
   colReferencia: ['referencia', 'nro_referencia', 'numero_referencia'],
   colMetodo: ['metodo_pago', 'forma_pago'],
   colFechaPago: ['fecha_pago'],
+  colAutorizacion: ['autorizacion_menor_url'],
   colEstado: 'estado_pago',
   colMotivo: 'motivo_estado',
   colFechaRevision: 'fecha_revision'
@@ -1111,6 +1112,18 @@ const pick = (o, cols) => {
   return null;
 };
 const estadoDe = a => a[PAGOS_CFG.colEstado] || 'pendiente';
+
+function edadDe(a) {
+  if (!a.fecha_nacimiento) return null;
+  const hoy = new Date();
+  const nac = new Date(a.fecha_nacimiento);
+  if (isNaN(nac)) return null;
+  let edad = hoy.getFullYear() - nac.getFullYear();
+  const m = hoy.getMonth() - nac.getMonth();
+  if (m < 0 || (m === 0 && hoy.getDate() < nac.getDate())) edad--;
+  return edad;
+}
+const esMenor = a => { const e = edadDe(a); return e !== null && e < 18; };
 
 function extraerPath(url) {
   const m = (url || '').match(/\/object\/(?:public|sign|authenticated)\/[^/]+\/([^?]+)/);
@@ -1169,7 +1182,8 @@ async function cargarPagos() {
     if (!pagosCache[a.id]) {
       pagosCache[a.id] = {
         pago: await resolverArchivo(a, PAGOS_CFG.colComprobante, PAGOS_CFG.carpetaPagos),
-        cedula: await resolverArchivo(a, PAGOS_CFG.colCedula, PAGOS_CFG.carpetaCedulas)
+        cedula: await resolverArchivo(a, PAGOS_CFG.colCedula, PAGOS_CFG.carpetaCedulas),
+        autorizacion: await firmarArchivo(pick(a, PAGOS_CFG.colAutorizacion))
       };
     }
   }));
@@ -1206,6 +1220,15 @@ function renderPagos() {
     const fec = pick(a, PAGOS_CFG.colFechaPago);
     const motivo = a[PAGOS_CFG.colMotivo];
     const id = esc(a.id);
+    const menor = esMenor(a);
+    const edad = edadDe(a);
+    const autorizacionHTML = (menor || c.autorizacion)
+      ? `<div><div class="media-cap">AUTORIZACIÓN DE REPRESENTANTE</div>${
+          (menor && !(c.autorizacion && c.autorizacion.url))
+            ? `<div class="media-box" style="cursor:default; color:#e0b04a;">Falta la autorización firmada</div>`
+            : mediaHTML(c.autorizacion, a.id, 'autorizacion')
+        }</div>`
+      : '';
     return `
       <div class="pago-card">
         <div class="pago-top">
@@ -1218,9 +1241,11 @@ function renderPagos() {
         <div class="pago-media">
           <div><div class="media-cap">COMPROBANTE DE PAGO</div>${mediaHTML(c.pago, a.id, 'pago')}</div>
           <div><div class="media-cap">FOTO DE CÉDULA</div>${mediaHTML(c.cedula, a.id, 'cedula')}</div>
+          ${autorizacionHTML}
         </div>
         <div class="pago-datos">
           <div class="row"><span>Curso</span><span>${esc(nombreCurso(a.curso_id))}</span></div>
+          ${menor ? `<div class="row"><span>Edad</span><span>${esc(edad)} años · Menor de edad</span></div>` : ''}
           ${monto !== null ? `<div class="row"><span>Monto</span><span>$${esc(monto)}</span></div>` : ''}
           ${ref ? `<div class="row"><span>Referencia</span><span>${esc(ref)}</span></div>` : ''}
           ${met ? `<div class="row"><span>Método</span><span>${esc(met)}</span></div>` : ''}
@@ -1276,6 +1301,8 @@ async function aceptarPago(id) {
   const a = alumnosGlobal.find(x => String(x.id) === String(id));
   if (!a) return;
   const c = pagosCache[id] || {};
+  if (esMenor(a) && !(c.autorizacion && c.autorizacion.url) &&
+      !confirm('Este estudiante es menor de edad y no tiene la autorización firmada cargada. ¿Aceptar el pago de todos modos?')) return;
   let adminName = 'admin';
   try { adminName = sessionStorage.getItem('ceic_username') || 'admin'; } catch (e) {}
 
