@@ -313,11 +313,19 @@ document.getElementById('formInscripcion').addEventListener('submit', async (e) 
       autorizacion_menor_url: autorizacionUrl
     }]);
 
-    if (insertError) throw insertError;
+    if (insertError) {
+      if (insertError.message.includes('CUPO_AGOTADO')) {
+        alert('Lo sentimos, el curso se llenó mientras enviabas tu inscripción.');
+        cargarCursos();
+        return;
+      }
+      throw insertError;
+    }
 
     alert('¡Inscripción realizada con éxito! Sus datos y documentos han sido guardados.');
     document.getElementById('formInscripcion').reset();
     actualizarSeccionMenor();
+    cargarCursos();
 
   } catch (error) {
     console.error('Error en el proceso:', error);
